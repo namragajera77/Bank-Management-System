@@ -2,6 +2,16 @@
 
 A modern web-based banking system built with Spring Boot that provides secure account management, money transfers, and administrative capabilities.
 
+## Project Structure
+
+```
+BankManagement/
+├── frontend/          # React + Vite frontend application
+├── backend/           # Spring Boot backend application
+├── pom.xml           # Root POM (for convenience, points to backend)
+└── README.md         # This file
+```
+
 ## Features
 
 ### Customer Features
@@ -123,9 +133,27 @@ A modern web-based banking system built with Spring Boot that provides secure ac
    - Logging configuration
 
 3. **Running the Application**
-   ```bash
-   mvn spring-boot:run
-   ```
+
+Run **Backend** (from repository root or inside `backend/` folder):
+
+```bash
+# From repo root
+mvn -f backend/pom.xml spring-boot:run
+
+# Or from backend folder
+cd backend
+./mvnw spring-boot:run
+```
+
+Run **Frontend** (from repository root):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend will typically start at `http://localhost:5173` and the backend runs on `http://localhost:8080`.
 
 4. **Default Admin Access**
    - Email: 12302130501038@gcet.ac.in

@@ -1,0 +1,488 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  --bg: #08111f;
+  --bg-alt: #0d1728;
+  --surface: rgba(9, 18, 34, 0.72);
+  --surface-strong: rgba(13, 23, 40, 0.92);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #edf3ff;
+  --muted: #9fb1ca;
+  --primary: #5dd6ff;
+  --primary-strong: #1bb3ff;
+  --accent: #ffbf69;
+  --success: #59d7a0;
+  --danger: #ff7d92;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(93, 214, 255, 0.18), transparent 30%),
+    radial-gradient(circle at 90% 10%, rgba(255, 191, 105, 0.14), transparent 24%),
+    linear-gradient(180deg, #08111f 0%, #0b1526 100%);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: 24px;
+  position: sticky;
+  top: 18px;
+  z-index: 20;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand strong,
+.hero h1,
+.auth-panel h1,
+.page-wrap h2,
+.page-wrap h3 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(93, 214, 255, 0.95), rgba(255, 191, 105, 0.95));
+  color: #05101c;
+  font-weight: 800;
+}
+
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.nav-row a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: 180ms ease;
+}
+
+.nav-row a.active,
+.nav-row a:hover {
+  color: var(--text);
+  background: rgba(93, 214, 255, 0.12);
+}
+
+.page-wrap {
+  max-width: 1320px;
+  margin: 28px auto 0;
+  display: grid;
+  gap: 20px;
+}
+
+.hero {
+  padding: 28px;
+  border-radius: 30px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.hero h1,
+.auth-panel h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  letter-spacing: -0.04em;
+}
+
+.hero-copy {
+  margin: 0;
+  max-width: 720px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.74rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero-actions,
+.mini-actions,
+.auth-links,
+.search-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: 180ms ease;
+  font-weight: 700;
+}
+
+.button-primary {
+  color: #04131f;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.button-ghost {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.button-small {
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.stat-grid,
+.account-grid,
+.transfer-grid,
+.admin-list {
+  display: grid;
+  gap: 20px;
+}
+
+.stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat-card,
+.account-card,
+.admin-card,
+.transfer-summary,
+.transfer-form,
+.form-panel,
+.table-panel,
+.empty-state,
+.surface-muted,
+.surface-error,
+.surface-success {
+  border-radius: 26px;
+  padding: 22px;
+}
+
+.stat-card {
+  display: grid;
+  gap: 8px;
+}
+
+.stat-card span,
+.meta-row,
+.panel-head a,
+.table-wrap,
+.form-stack label,
+.form-grid label,
+.search-row input,
+.search-row button,
+.auth-links {
+  color: var(--muted);
+}
+
+.stat-card strong,
+.account-balance {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  letter-spacing: -0.04em;
+}
+
+.stat-card.accent {
+  background: linear-gradient(135deg, rgba(93, 214, 255, 0.14), rgba(255, 191, 105, 0.12));
+}
+
+.account-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.account-card,
+.admin-card,
+.transfer-summary {
+  display: grid;
+  gap: 14px;
+}
+
+.card-top,
+.panel-head,
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.card-top h3,
+.panel-head h2,
+.empty-state h2 {
+  margin: 6px 0 0;
+}
+
+.status-pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-active {
+  background: rgba(89, 215, 160, 0.16);
+  color: var(--success);
+}
+
+.status-closed,
+.status-frozen {
+  background: rgba(255, 125, 146, 0.12);
+  color: var(--danger);
+}
+
+.status-unknown {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.table-panel,
+.form-panel {
+  overflow: hidden;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+th {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.transfer-grid {
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: start;
+}
+
+.form-stack,
+.form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-stack label,
+.form-grid label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-strong);
+  color: var(--text);
+  padding: 14px 16px;
+  outline: none;
+}
+
+input::placeholder {
+  color: #89a0bf;
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(93, 214, 255, 0.45);
+  box-shadow: 0 0 0 4px rgba(93, 214, 255, 0.1);
+}
+
+.auth-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.auth-screen-alt {
+  background:
+    radial-gradient(circle at top right, rgba(255, 191, 105, 0.16), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(93, 214, 255, 0.16), transparent 28%),
+    linear-gradient(180deg, #08111f 0%, #0b1526 100%);
+}
+
+.auth-panel {
+  width: min(640px, 100%);
+  padding: 32px;
+  border-radius: 32px;
+}
+
+.form-error,
+.form-success {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+}
+
+.form-error,
+.surface-error {
+  color: #ffd5dc;
+  background: rgba(255, 125, 146, 0.12);
+}
+
+.form-success,
+.surface-success {
+  color: #c8ffe8;
+  background: rgba(89, 215, 160, 0.12);
+}
+
+.empty-state {
+  text-align: center;
+}
+
+.surface-muted {
+  color: var(--muted);
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.inline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+}
+
+.admin-accounts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1100px) {
+  .topbar,
+  .hero,
+  .transfer-grid,
+  .stat-grid,
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .hero {
+    display: grid;
+    justify-items: start;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .auth-panel,
+  .hero,
+  .stat-card,
+  .account-card,
+  .admin-card,
+  .transfer-summary,
+  .transfer-form,
+  .form-panel,
+  .table-panel,
+  .empty-state {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .form-grid,
+  .span-2 {
+    grid-column: auto;
+  }
+}

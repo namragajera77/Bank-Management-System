@@ -12,7 +12,7 @@
 	<artifactId>resetapi</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>resetapi</name>
-	<description>learn rest api</description>
+	<description>Bank Management System - Root project (Use backend/ for building)</description>
 	<url/>
 	<licenses>
 		<license/>
