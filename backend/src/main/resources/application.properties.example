@@ -1,0 +1,32 @@
+# Spring Boot Application Properties
+# Copy this file to application.properties and configure for your environment
+
+# H2 Database (Development - Default)
+spring.datasource.url=jdbc:h2:mem:bankdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# PostgreSQL Database (Production - Uncomment to use)
+# spring.datasource.url=jdbc:postgresql://localhost:5432/bankdb
+# spring.datasource.driverClassName=org.postgresql.Driver
+# spring.datasource.username=postgres
+# spring.datasource.password=your_password
+
+# JPA/Hibernate Configuration
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=true
+
+# H2 Console (Development only - remove in production)
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+
+# Server Configuration
+server.port=8080
+server.servlet.context-path=/
+
+# Logging
+logging.level.root=INFO
+logging.level.com.coding.java.LearningRESTAPIs=DEBUG
