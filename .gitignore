@@ -1,8 +1,21 @@
 HELP.md
+
+### Build & Dependencies ###
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+node_modules/
+dist/
+build/
+*.jar
+*.war
+
+### Configuration Files ###
+application.properties
+application-*.properties
+.env
+.env.local
 
 ### STS ###
 .apt_generated
