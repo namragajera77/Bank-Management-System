@@ -382,7 +382,7 @@ This project is licensed under the MIT License - see LICENSE file for details.
 ## 📞 Support
 
 For issues, questions, or suggestions:
-- Open an [Issue](https://github.com/namragajera77/Bank-Management-System/issues)
+- Open an [Issue](https://github.com/namragajera77/Bank-Management-System)
 - Check existing documentation in backend/README.md and frontend/README.md
 
 ---
